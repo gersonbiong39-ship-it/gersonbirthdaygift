@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Maricar 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body class="center pink-bg">
+
+  <div class="card fade-in">
+    <h1>Hi Maricar 💕</h1>
+    <p id="statusText">Your birthday gift will unlock in…</p>
+
+    <h2 id="countdown">Loading...</h2>
+
+    <button id="openBtn" disabled>
+      🎁 Locked Until January 21
+
+    </button>
+    <p class="footer">Made with ❤️ just for you</p>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+const countdownEl = document.getElementById("countdown");
+const statusText = document.getElementById("statusText");
+
+// SET BIRTHDAY DATE (YYYY, MM-1, DD)
+const birthday = new Date(2026, 0, 21, 0, 0, 0); 
+//const birthday = new Date(Date.now() + 2 * 60 * 1000); 
+
+
+// unlocks in 2 minutes
+
+// January = 0
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = birthday - now;
+
+  if (diff <= 0) {
+    countdownEl.innerHTML = "🎉 It’s your day! 🎉";
+    statusText.innerHTML = "Happy Birthday, Maricar 💖";
+    openBtn.disabled = false;
+    openBtn.innerHTML = "Open Your Birthday Gift 🎁";
+    openBtn.onclick = () => window.location.href = "surprise.html";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  countdownEl.innerHTML =
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+  </script>
+</body>
+</html>
